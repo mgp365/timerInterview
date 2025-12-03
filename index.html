@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Timer Amarillo</title>
+
+<style>
+  body {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  #timer {
+    font-size: 120px;
+    font-weight: bold;
+    color: #F5BE27; /* Amarillo */
+    text-shadow: 0 0 10px rgba(245, 190, 39, 0.6);
+  }
+</style>
+
+</head>
+<body>
+
+<div id="timer">00:00</div>
+
+<script>
+  let seconds = 0;
+
+  function updateTimer() {
+    seconds++;
+    let min = String(Math.floor(seconds / 60)).padStart(2, "0");
+    let sec = String(seconds % 60).padStart(2, "0");
+    document.getElementById("timer").textContent = `${min}:${sec}`;
+  }
+
+  setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
